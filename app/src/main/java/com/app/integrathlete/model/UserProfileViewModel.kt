@@ -45,6 +45,18 @@ class UserProfileViewModel @Inject constructor(
         }
     }
 
+    fun updateThemeMode(mode: UserPreferences.ThemeMode) {
+        viewModelScope.launch {
+            repository.updateThemeMode(mode)
+        }
+    }
+
+    fun updateLanguage(language: UserPreferences.Language) {
+        viewModelScope.launch {
+            repository.updateLanguage(language)
+        }
+    }
+
     fun getSuggestedSupplements(
         supplements: List<Supplement>,
         sport: String

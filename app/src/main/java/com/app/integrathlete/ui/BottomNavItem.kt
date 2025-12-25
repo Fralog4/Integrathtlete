@@ -27,7 +27,10 @@ import com.app.integrathlete.model.Supplement
 import com.app.integrathlete.model.SupplementViewModel
 import com.app.integrathlete.model.UserProfileViewModel
 import com.app.integrathlete.repository.UserPreferencesRepository
-import kotlinx.serialization.Serializable
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
 
 sealed class BottomNavItem(
     val route: String,
@@ -86,11 +89,14 @@ fun MainScreenWithBottomNav(
         NavHost(
             navController = navController,
             startDestination = BottomNavItem.Suggestions.route,
-            modifier = Modifier.padding(innerPadding)
+            modifier = Modifier.padding(innerPadding),
+            enterTransition = { slideInHorizontally { it } + fadeIn() },
+            exitTransition = { slideOutHorizontally { -it } + fadeOut() },
+            popEnterTransition = { slideInHorizontally { -it } + fadeIn() },
+            popExitTransition = { slideOutHorizontally { it } + fadeOut() }
         ) {
             composable(BottomNavItem.Suggestions.route) {
                 SupplementSuggestionsScreen(
-                    supplements = allSupplements,
                     onItemClick= {selected ->
                         navController.navigate("supplement_detail/${selected.id}")
                     }
@@ -122,16 +128,14 @@ fun MainScreenWithBottomNav(
                 arguments = listOf(navArgument("supplementId") { type = NavType.IntType })
             ) { backStackEntry ->
                 val supplementId = backStackEntry.arguments?.getInt("supplementId")
-                val supplement = allSupplements.find { it.id == supplementId }
-
-                if (supplement != null) {
-                    SupplementDetailScreenWithTopBar(
-                        supplement = supplement,
-                        onBackClick = { navController.popBackStack() },
-                        viewModel = viewModel
+                
+                if (supplementId != null) {
+                    SupplementDetailRoute(
+                        supplementId = supplementId,
+                        onBackClick = { navController.popBackStack() }
                     )
                 } else {
-                    Text("Supplement not found")
+                    Text("Invalid supplement ID")
                 }
             }
 

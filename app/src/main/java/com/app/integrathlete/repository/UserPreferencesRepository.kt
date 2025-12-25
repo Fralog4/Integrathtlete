@@ -55,6 +55,21 @@ class UserPreferencesRepository(context: Context) {
                 .build()
         }
     }
+    suspend fun updateThemeMode(mode: UserPreferences.ThemeMode) {
+        dataStore.updateData { currentPrefs ->
+            currentPrefs.toBuilder()
+                .setThemeMode(mode)
+                .build()
+        }
+    }
+
+    suspend fun updateLanguage(language: UserPreferences.Language) {
+        dataStore.updateData { currentPrefs ->
+            currentPrefs.toBuilder()
+                .setLanguage(language)
+                .build()
+        }
+    }
 }
 val Context.userPreferencesDataStore: DataStore<UserPreferences> by dataStore(
     fileName = "user_prefs.pb",

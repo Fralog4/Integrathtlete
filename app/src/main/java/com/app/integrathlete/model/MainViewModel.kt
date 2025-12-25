@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.app.integrathlete.loader.JsonHelper
+import com.app.integrathlete.repository.SupplementRepository
+import com.app.integrathlete.service.toModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,7 +28,8 @@ sealed interface MainUiState {
 
 @HiltViewModel
 class MainViewModel @Inject constructor(
-    application: Application
+    application: Application,
+    private val supplementRepository: SupplementRepository
 ) : AndroidViewModel(application) {
 
     private val _uiState = MutableStateFlow<MainUiState>(MainUiState.Loading)
@@ -39,18 +42,27 @@ class MainViewModel @Inject constructor(
     private fun loadData() {
         viewModelScope.launch {
             try {
-                // Spostiamo l'esecuzione su un thread di I/O (Input/Output)
-                // così il thread principale (UI) rimane libero e fluido.
-                val (supplements, sports) = withContext(Dispatchers.IO) {
-                    val context = getApplication<Application>()
-                    // Carichiamo i dati in parallelo o sequenzialmente (qui sequenziale è ok per ora)
-                    val loadedSupplements = JsonHelper.loadSupplements(context)
-                    val loadedSports = JsonHelper.loadSports(context)
-                    Pair(loadedSupplements, loadedSports)
+                // Carichiamo la lista degli sport (statica per ora) da JSON
+                val sports = withContext(Dispatchers.IO) {
+                    JsonHelper.loadSports(getApplication())
                 }
 
-                // Torniamo sul Main Thread per aggiornare lo stato
-                _uiState.value = MainUiState.Success(supplements, sports)
+                // Avviamo la sincronizzazione in background (non bloccante)
+                launch {
+                    try {
+                        supplementRepository.refreshSupplements()
+                    } catch (e: Exception) {
+                        // Errori di rete non devono bloccare la UI locale
+                        e.printStackTrace()
+                    }
+                }
+
+                // Osserviamo il database per gli integratori
+                supplementRepository.getAllSupplements()
+                    .collect { entities ->
+                        val supplements = entities.map { it.toModel() }
+                        _uiState.value = MainUiState.Success(supplements, sports)
+                    }
 
             } catch (e: Exception) {
                 _uiState.value = MainUiState.Error("Errore nel caricamento dati: ${e.message}")

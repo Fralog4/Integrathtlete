@@ -8,6 +8,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.app.integrathlete.model.UserProfileViewModel
+import com.app.integrathlete.R
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun UserProfileScreen(
@@ -37,7 +39,7 @@ fun UserProfileScreen(
             .padding(16.dp)
     ) {
         Text(
-            text = "Profilo Utente",
+            text = stringResource(R.string.profile_title),
             style = MaterialTheme.typography.headlineSmall
         )
 
@@ -46,7 +48,7 @@ fun UserProfileScreen(
         OutlinedTextField(
             value = sport,
             onValueChange = { sport = it },
-            label = { Text("Sport praticato") },
+            label = { Text(stringResource(R.string.profile_sport)) },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -55,7 +57,7 @@ fun UserProfileScreen(
         OutlinedTextField(
             value = frequency,
             onValueChange = { frequency = it },
-            label = { Text("Frequenza (giorni/settimana)") },
+            label = { Text(stringResource(R.string.profile_frequency)) },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -64,7 +66,7 @@ fun UserProfileScreen(
         OutlinedTextField(
             value = weight,
             onValueChange = { weight = it },
-            label = { Text("Peso (kg)") },
+            label = { Text(stringResource(R.string.profile_weight)) },
             modifier = Modifier.fillMaxWidth()
         )
 
@@ -73,9 +75,63 @@ fun UserProfileScreen(
         OutlinedTextField(
             value = height,
             onValueChange = { height = it },
-            label = { Text("Altezza (cm)") },
+            label = { Text(stringResource(R.string.profile_height)) },
             modifier = Modifier.fillMaxWidth()
         )
+
+        Spacer(modifier = Modifier.height(24.dp))
+        
+        Text(
+            text = stringResource(R.string.profile_theme), // "Tema" - Note: I need to add this to strings.xml
+            style = MaterialTheme.typography.titleMedium
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            val themes = listOf(
+                stringResource(R.string.theme_system) to com.app.integrathlete.UserPreferences.ThemeMode.SYSTEM,
+                stringResource(R.string.theme_light) to com.app.integrathlete.UserPreferences.ThemeMode.LIGHT,
+                stringResource(R.string.theme_dark) to com.app.integrathlete.UserPreferences.ThemeMode.DARK
+            )
+            
+            themes.forEach { (label, mode) ->
+                 FilterChip(
+                    selected = userPrefs.themeMode == mode,
+                    onClick = { viewModel.updateThemeMode(mode) },
+                    label = { Text(label) }
+                 )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(24.dp))
+
+        Text(
+            text = stringResource(R.string.settings_language),
+            style = MaterialTheme.typography.titleMedium
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly
+        ) {
+            val languages = listOf(
+                stringResource(R.string.language_system) to com.app.integrathlete.UserPreferences.Language.LANG_SYSTEM,
+                stringResource(R.string.language_italian) to com.app.integrathlete.UserPreferences.Language.ITALIAN,
+                stringResource(R.string.language_english) to com.app.integrathlete.UserPreferences.Language.ENGLISH
+            )
+
+            languages.forEach { (label, lang) ->
+                FilterChip(
+                    selected = userPrefs.language == lang,
+                    onClick = { viewModel.updateLanguage(lang) },
+                    label = { Text(label) }
+                )
+            }
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
 
@@ -90,7 +146,7 @@ fun UserProfileScreen(
             },
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text("Salva")
+            Text(stringResource(R.string.profile_save))
         }
     }
 }

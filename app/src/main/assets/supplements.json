@@ -2,6 +2,7 @@
   {
     "id": 1,
     "name": "Zinc",
+    "imageUrl": "https://picsum.photos/seed/zinc/600/400",
     "forms": [
       { "name": "Zinc Picolinate", "quality": "high" },
       { "name": "Zinc Citrate", "quality": "high" },
@@ -39,6 +40,7 @@
   {
     "id": 2,
     "name": "Magnesium",
+    "imageUrl": "https://picsum.photos/seed/magnesium/600/400",
     "forms": [
       { "name": "Magnesium Citrate", "quality": "high" },
       { "name": "Magnesium Oxide", "quality": "low" }

@@ -1,0 +1,57 @@
+<resources>
+    <string name="app_name">Integrathtlete</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome">Welcome to IntegrAthlete</string>
+    <string name="onboarding_discover">Discover supplements for every sport</string>
+    <string name="onboarding_customize">Customize your experience</string>
+    <string name="onboarding_complete_profile">Complete your profile</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_save_continue">Save and continue</string>
+
+    <!-- Profile -->
+    <string name="profile_title">User Profile</string>
+    <string name="profile_sport">Sport practiced</string>
+    <string name="profile_frequency">Frequency (days/week)</string>
+    <string name="profile_weight">Weight</string>
+    <string name="profile_height">Height</string>
+    <string name="profile_unit">Unit</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_edit">Edit profile</string>
+    <string name="profile_days_per_week">%d days/week</string>
+    <string name="profile_theme">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    
+    <!-- Settings / Language -->
+    <string name="settings_language">Language</string>
+    <string name="language_system">System</string>
+    <string name="language_italian">Italian</string>
+    <string name="language_english">English</string>
+
+    <!-- Home / Navigation -->
+    <string name="nav_suggestions">Suggestions</string>
+    <string name="nav_supplements">Supplements</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Suggestions Screen -->
+    <string name="suggestions_title">Suggested supplements for: %s</string>
+    <string name="suggestions_empty">No supplements suggested for sport \"%s\"</string>
+    <string name="suggestions_missing_profile">Please set your sport in the profile to receive suggestions.</string>
+
+    <!-- Supplement Detail -->
+    <string name="detail_available_forms">Available Forms</string>
+    <string name="detail_scientific_studies">Scientific Studies</string>
+    <string name="detail_recommended_for">Recommended for</string>
+    <string name="detail_recommended_products">Recommended Products</string>
+    <string name="detail_price">Price: €%.2f</string>
+    <string name="detail_best_forms">Best forms: </string>
+
+    <!-- Favorites -->
+    <string name="favorites_empty">No supplements saved to favorites.</string>
+
+    <!-- Errors -->
+    <string name="error_supplement_not_found">Supplement not found</string>
+</resources>

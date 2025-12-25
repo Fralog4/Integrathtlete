@@ -20,9 +20,11 @@ data class Product(
 data class Supplement(
     val id: Int,
     val name: String,
+    val imageUrl: String = "",
     val forms: List<Form>,
     val sports: List<String>,
     val description: String,
     val studies: List<Study>,
-    val products: List<Product>
+    val products: List<Product>,
+    val isFavorite: Boolean = false
 )

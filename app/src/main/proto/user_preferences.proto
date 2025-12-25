@@ -8,4 +8,18 @@ message UserPreferences {
     int32 frequency = 2;
     float weightKg = 3;
     int32 heightCm = 4;
+    ThemeMode theme_mode = 5;
+    Language language = 6;
+
+    enum ThemeMode {
+        SYSTEM = 0;
+        LIGHT = 1;
+        DARK = 2;
+    }
+
+    enum Language {
+        LANG_SYSTEM = 0;
+        ITALIAN = 1;
+        ENGLISH = 2;
+    }
 }

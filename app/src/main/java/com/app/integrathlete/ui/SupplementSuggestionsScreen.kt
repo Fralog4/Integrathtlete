@@ -13,33 +13,37 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.app.integrathlete.model.Supplement
 import com.app.integrathlete.model.UserProfileViewModel
+import androidx.compose.ui.res.stringResource
+import com.app.integrathlete.R
+
+import com.app.integrathlete.model.SupplementViewModel
 
 @Composable
 fun SupplementSuggestionsScreen(
-    supplements: List<Supplement>,
-    onItemClick: (Supplement) -> Unit
+    onItemClick: (Supplement) -> Unit,
+    userViewModel: UserProfileViewModel = hiltViewModel(),
+    supplementViewModel: SupplementViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val viewModel: UserProfileViewModel = hiltViewModel()
-    val userPrefs by viewModel.userPrefs.collectAsState()
+    val userPrefs by userViewModel.userPrefs.collectAsState()
     val userSport = userPrefs.sport
 
-    val suggestedSupplements = supplements.filter { it.sports.contains(userSport) }
+    // Load suggestions directly from ViewModel logic based on sport
+    val suggestedSupplements by supplementViewModel.getSuggestions(userSport).collectAsState(initial = emptyList())
 
     if (userPrefs.sport.isBlank()) {
         Box(
             modifier = Modifier.fillMaxSize().padding(16.dp),
             contentAlignment = Alignment.Center
         ) {
-            Text("Per favore, imposta il tuo sport nel profilo per ricevere suggerimenti.")
+            Text(stringResource(R.string.suggestions_missing_profile))
         }
-        return // Esce dalla funzione per non mostrare il resto
+        return
     }
-
 
     Column(modifier = Modifier.fillMaxSize().padding(16.dp)) {
         Text(
-            text = "Integratori suggeriti per: $userSport",
+            text = stringResource(R.string.suggestions_title, userSport),
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.padding(bottom = 16.dp)
         )
@@ -49,7 +53,7 @@ fun SupplementSuggestionsScreen(
                 modifier = Modifier.fillMaxSize(),
                 contentAlignment = Alignment.Center
             ) {
-                Text("Nessun integratore suggerito per lo sport \"$userSport\"")
+                Text(stringResource(R.string.suggestions_empty, userSport))
             }
         } else {
             LazyColumn(

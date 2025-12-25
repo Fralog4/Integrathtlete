@@ -19,6 +19,16 @@
     <string name="profile_save">Salva</string>
     <string name="profile_edit">Modifica profilo</string>
     <string name="profile_days_per_week">%d giorni/settimana</string> <!-- Placeholder dinamico -->
+    <string name="profile_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Chiaro</string>
+    <string name="theme_dark">Scuro</string>
+    
+    <!-- Settings / Language -->
+    <string name="settings_language">Lingua</string>
+    <string name="language_system">Sistema</string>
+    <string name="language_italian">Italiano</string>
+    <string name="language_english">Inglese</string>
 
     <!-- Home / Navigation -->
     <string name="nav_suggestions">Suggeriti</string>

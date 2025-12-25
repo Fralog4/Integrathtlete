@@ -128,7 +128,8 @@ fun ProfileSetupPage(
                 label = { Text(stringResource(R.string.profile_weight)) },
                 modifier = Modifier.weight(1f),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                colors = textFieldColors // ✅ Applica colori blu
+                colors = textFieldColors,
+                isError = weight.isNotEmpty() && (weight.toFloatOrNull() ?: 0f) <= 0f
             )
             Spacer(modifier = Modifier.width(8.dp))
             Box {
@@ -173,7 +174,8 @@ fun ProfileSetupPage(
                 label = { Text(stringResource(R.string.profile_height)) },
                 modifier = Modifier.weight(1f),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                colors = textFieldColors // ✅ Applica colori blu
+                colors = textFieldColors,
+                isError = height.isNotEmpty() && (height.toIntOrNull() ?: 0) <= 0 // Errore se non è valido (e non vuoto)
             )
             Spacer(modifier = Modifier.width(8.dp))
             Box {
@@ -210,19 +212,30 @@ fun ProfileSetupPage(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // ...
+        
+        // Validazione in tempo reale
+        val isWeightValid = weight.toFloatOrNull()?.let { it > 0 } ?: false
+        val isHeightValid = height.toIntOrNull()?.let { it > 0 } ?: false
+        val isSportValid = sport.isNotBlank()
+        
+        val isValid = isSportValid && isWeightValid && isHeightValid
+
         Button(
             onClick = {
-                val w = weight.toFloatOrNull()
-                val h = height.toIntOrNull()
-                if (sport.isNotBlank() && w != null && h != null) {
-                    // Logica salvataggio
+                if (isValid) {
+                    val w = weight.toFloat()
+                    val h = height.toInt()
+                    
+                    // Conversione unità se necessario
                     val weightInKg = if (weightUnit == "lbs") w / 2.20462f else w
                     val heightInCm = if (heightUnit == "in") (h * 2.54).toInt() else h
-
+                    
                     viewModel.updateUserPreferences(sport, frequency, weightInKg, heightInCm)
                     onComplete()
                 }
             },
+            enabled = isValid, // Disabilita se non valido
             modifier = Modifier.fillMaxWidth()
         ) {
             Text(stringResource(R.string.onboarding_save_continue))

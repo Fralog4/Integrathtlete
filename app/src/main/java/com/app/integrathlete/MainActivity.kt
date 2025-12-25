@@ -31,6 +31,11 @@ import com.app.integrathlete.ui.theme.IntegrathleteTheme
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
+import androidx.compose.foundation.isSystemInDarkTheme // Add import
+import com.app.integrathlete.UserPreferences // Add import
+
+import com.app.integrathlete.util.LocaleUtils // Add import
+
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -38,7 +43,30 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         setContent {
-            IntegrathleteTheme {
+            val userViewModel: UserProfileViewModel = hiltViewModel()
+            val userPrefs by userViewModel.userPrefs.collectAsState()
+
+            // Gestione Tema
+            val darkTheme = when (userPrefs.themeMode) {
+                UserPreferences.ThemeMode.LIGHT -> false
+                UserPreferences.ThemeMode.DARK -> true
+                else -> isSystemInDarkTheme()
+            }
+
+            // Gestione Lingua
+            val languageCode = when (userPrefs.language) {
+                UserPreferences.Language.ITALIAN -> "it"
+                UserPreferences.Language.ENGLISH -> "en"
+                else -> null // System default
+            }
+
+            LaunchedEffect(languageCode) {
+                if (languageCode != null) {
+                    LocaleUtils.setLocale(this@MainActivity, languageCode)
+                }
+            }
+
+            IntegrathleteTheme(darkTheme = darkTheme) {
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
@@ -47,9 +75,8 @@ class MainActivity : ComponentActivity() {
                     val context = applicationContext
                     val scope = rememberCoroutineScope()
 
-                    // 1. Inizializziamo entrambi i ViewModel con Hilt
+                    // 1. Inizializziamo il MainViewModel con Hilt
                     val mainViewModel: MainViewModel = hiltViewModel()
-                    val userViewModel: UserProfileViewModel = hiltViewModel()
 
                     // 2. Osserviamo lo stato del caricamento dati dal MainViewModel
                     val mainUiState by mainViewModel.uiState.collectAsState()

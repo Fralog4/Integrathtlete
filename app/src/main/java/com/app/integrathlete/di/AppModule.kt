@@ -1,6 +1,9 @@
 package com.app.integrathlete.di
 
 import android.content.Context
+import com.app.integrathlete.entity.SupplementDao
+import com.app.integrathlete.network.SupplementApiService
+import com.app.integrathlete.repository.SupplementRepository
 import com.app.integrathlete.repository.UserPreferencesRepository
 import dagger.Module
 import dagger.Provides
@@ -19,5 +22,15 @@ object AppModule {
         @ApplicationContext context: Context
     ): UserPreferencesRepository {
         return UserPreferencesRepository(context)
+    }
+    
+    @Provides
+    @Singleton
+    fun provideSupplementRepository(
+        supplementDao: SupplementDao,
+        apiService: SupplementApiService,
+        @ApplicationContext context: Context
+    ): SupplementRepository {
+        return SupplementRepository(supplementDao, apiService, context)
     }
 }

@@ -20,6 +20,11 @@ import com.app.integrathlete.model.Form
 import com.app.integrathlete.model.Product
 import com.app.integrathlete.model.Study
 import com.app.integrathlete.model.Supplement
+import coil.compose.AsyncImage
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
 
 @Composable
 fun SupplementList(
@@ -41,15 +46,19 @@ fun SupplementList(
                 onClick = { onItemClick(supplement) }
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(
-                        imageVector = Icons.Filled.HealthAndSafety,
-                        contentDescription = "Supplement Icon",
-                        // ✅ Colore primario del tema (BrandBlue)
-                        tint = MaterialTheme.colorScheme.primary,
+                    // Immagine con Coil
+                    AsyncImage(
+                        model = supplement.imageUrl,
+                        contentDescription = supplement.name,
+                        contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(32.dp)
+                            .size(64.dp)
                             .padding(start = 16.dp)
+                            .clip(CircleShape), // Arrotondiamo
+                        error = rememberVectorPainter(Icons.Filled.HealthAndSafety), // Fallback
+                        placeholder = rememberVectorPainter(Icons.Filled.HealthAndSafety) // Caricamento
                     )
+                    
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
                             text = supplement.name,
